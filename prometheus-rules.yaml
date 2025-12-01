@@ -1,0 +1,19 @@
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: prometheus-rules
+  namespace: monitoring
+data:
+  alert.rules.yaml: |      # 👈 changed from alert.rules → alert.rules.yaml
+    groups:
+    - name: test-alert
+      rules:
+      - alert: TestEmailAlert
+        expr: vector(1)
+        for: 30s
+        labels:
+          severity: critical
+        annotations:
+          summary: "🔥 Test Email Alert"
+          description: "This is a test alert from Prometheus to verify Alertmanager email delivery."
+

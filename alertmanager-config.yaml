@@ -1,0 +1,27 @@
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: alertmanager-config
+  namespace: monitoring
+data:
+  alertmanager.yml: |
+    global:
+      resolve_timeout: 5m
+      smtp_smarthost: 'smtp.gmail.com:587'
+      smtp_from: 'thejaginka18@gmail.com'
+      smtp_auth_username: 'thejaginka18@gmail.com'
+      smtp_auth_password: 'eufwsptlyqhxvnod'   # your Gmail App Password (no spaces)
+      smtp_require_tls: true
+
+    route:
+      receiver: 'email-alert'
+      group_wait: 30s
+      group_interval: 5m
+      repeat_interval: 3h
+
+    receivers:
+      - name: 'email-alert'
+        email_configs:
+          - to: 'thejaginka18@gmail.com'
+            send_resolved: true
+

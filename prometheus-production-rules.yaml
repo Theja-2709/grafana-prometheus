@@ -1,0 +1,74 @@
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: prometheus-rules
+  namespace: monitoring
+data:
+  alert.rules.yaml: |
+    groups:
+    - name: node-alerts
+      rules:
+      # 🔥 Node Down Alert
+      - alert: NodeDown
+        expr: up{job="kubernetes-nodes"} == 0
+        for: 2m
+        labels:
+          severity: critical
+        annotations:
+          summary: "Node {{ $labels.instance }} is down"
+          description: "Prometheus has not been able to scrape the node {{ $labels.instance }} for more than 2 minutes."
+
+    - name: pod-alerts
+      rules:
+      # 🧩 Pod CrashLoopBackOff
+      - alert: PodCrashLooping
+        expr: kube_pod_container_status_restarts_total > 5
+        for: 2m
+        labels:
+          severity: warning
+        annotations:
+          summary: "Pod {{ $labels.pod }} in {{ $labels.namespace }} restarting too often"
+          description: "Pod {{ $labels.pod }} has restarted more than 5 times in the last 2 minutes."
+
+      # 💀 Pod Deleted / Down
+      - alert: PodDown
+        expr: absent(up{job="kubernetes-pods"})
+        for: 2m
+        labels:
+          severity: critical
+        annotations:
+          summary: "Pod(s) are missing or deleted"
+          description: "Some pods that should be running are currently missing or not reporting metrics."
+
+    - name: resource-usage
+      rules:
+      # 💻 High CPU Usage (>80%)
+      - alert: HighCPUUsage
+        expr: (sum(rate(container_cpu_usage_seconds_total{container!=""}[2m])) by (pod) / sum(kube_pod_container_resource_limits_cpu_cores{container!=""}) by (pod)) > 0.8
+        for: 2m
+        labels:
+          severity: critical
+        annotations:
+          summary: "High CPU usage on {{ $labels.pod }}"
+          description: "Pod {{ $labels.pod }} is using more than 80% of its CPU limit."
+
+      # 🧠 High Memory Usage (>80%)
+      - alert: HighMemoryUsage
+        expr: (sum(container_memory_usage_bytes{container!=""}) by (pod) / sum(kube_pod_container_resource_limits_memory_bytes{container!=""}) by (pod)) > 0.8
+        for: 2m
+        labels:
+          severity: critical
+        annotations:
+          summary: "High memory usage on {{ $labels.pod }}"
+          description: "Pod {{ $labels.pod }} is using more than 80% of its memory limit."
+
+      # 📦 High Disk Usage (>90%)
+      - alert: DiskUsageHigh
+        expr: (node_filesystem_size_bytes{fstype!~"tmpfs|overlay"} - node_filesystem_free_bytes{fstype!~"tmpfs|overlay"}) / node_filesystem_size_bytes{fstype!~"tmpfs|overlay"} > 0.9
+        for: 5m
+        labels:
+          severity: warning
+        annotations:
+          summary: "Disk usage > 90% on {{ $labels.instance }}"
+          description: "The node {{ $labels.instance }} has more than 90% disk usage."
+
