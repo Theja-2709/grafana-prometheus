@@ -8,9 +8,9 @@ data:
     global:
       resolve_timeout: 5m
       smtp_smarthost: 'smtp.gmail.com:587'
-      smtp_from: 'thejaginka18@gmail.com'
-      smtp_auth_username: 'thejaginka18@gmail.com'
-      smtp_auth_password: 'eufwsptlyqhxvnod'   # your Gmail App Password (no spaces)
+      smtp_from: 'test18@gmail.com'
+      smtp_auth_username: 'test18@gmail.com'
+      smtp_auth_password: 'withoutpace'   # your Gmail App Password (no spaces)
       smtp_require_tls: true
 
     route:
@@ -22,6 +22,6 @@ data:
     receivers:
       - name: 'email-alert'
         email_configs:
-          - to: 'thejaginka18@gmail.com'
+          - to: 'test18@gmail.com'
             send_resolved: true
 
