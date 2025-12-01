@@ -23,7 +23,7 @@ NGINX Ingress Controller already installed (you used it for Jenkins)
 cert-manager + ClusterIssuer (letsencrypt-prod) already configured
 
 
-Your domain: *.svc.shrvnkummr.space
+Your domain: *.example.com
 
 
 
@@ -225,10 +225,10 @@ kubectl get pods -n monitoring -l app=grafana
 
 7. Ingress for Grafana & Prometheus (via NGINX)
 You followed same pattern as Jenkins Ingress; hosts:
-grafana.svc.shrvnkummr.space
+grafana.svc.example.com
 
 
-prometheus.svc.shrvnkummr.space
+prometheus.svc.example.com
 
 
 7.1 Grafana Ingress – grafana-ingress.yaml
@@ -244,10 +244,10 @@ spec:
   ingressClassName: nginx
   tls:
     - hosts:
-        - grafana.svc.shrvnkummr.space
+        - grafana.svc.example.com
       secretName: grafana-tls
   rules:
-    - host: grafana.svc.shrvnkummr.space
+    - host: 
       http:
         paths:
           - path: /
@@ -271,10 +271,10 @@ spec:
   ingressClassName: nginx
   tls:
     - hosts:
-        - prometheus.svc.shrvnkummr.space
+        - prometheus.svc.
       secretName: prometheus-tls
   rules:
-    - host: prometheus.svc.shrvnkummr.space
+    - host: prometheus.
       http:
         paths:
           - path: /
@@ -314,10 +314,9 @@ metadata:
     cert-manager.io/cluster-issuer: letsencrypt-prod
 
 to your ingresses, so cert-manager created TLS certs for:
-grafana.svc.shrvnkummr.space
 
 
-prometheus.svc.shrvnkummr.space
+
 
 
 Result: Browser sees valid HTTPS ✅
@@ -325,7 +324,7 @@ Result: Browser sees valid HTTPS ✅
 9. Alertmanager – Email Setup (Gmail)
 9.1 Generate Gmail App Password
 You did:
-Enabled 2-Step Verification on jinkateja2003@gmail.com
+Enabled 2-Step Verification on test3@gmail.com
 
 
 Went to: https://myaccount.google.com/apppasswords
@@ -350,8 +349,8 @@ data:
     global:
       resolve_timeout: 5m
       smtp_smarthost: 'smtp.gmail.com:587'
-      smtp_from: 'jinkateja2003@gmail.com'
-      smtp_auth_username: 'jinkateja2003@gmail.com'
+      smtp_from: 'test3@gmail.com'
+      smtp_auth_username: 'test3@gmail.com'
       smtp_auth_password: 'YOUR_APP_PASSWORD_NO_SPACES'
       smtp_require_tls: true
 
@@ -435,10 +434,10 @@ spec:
   ingressClassName: nginx
   tls:
     - hosts:
-        - alertmanager.svc.shrvnkummr.space
+        - alertmanager.
       secretName: alertmanager-tls
   rules:
-    - host: alertmanager.svc.shrvnkummr.space
+    - host: alertmanager.svc.
       http:
         paths:
           - path: /
@@ -552,7 +551,7 @@ Check rules loaded
 Check rules in UI
 
 
-Open https://prometheus.svc.shrvnkummr.space
+Open https://prometheus.svc.s
 
 
 Go to Status → Rules → see node-alerts, pod-alerts, resource-usage.
